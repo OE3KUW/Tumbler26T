@@ -29,11 +29,23 @@ void otaBegin()
   esp_bt_controller_mem_release(ESP_BT_MODE_BLE);
 
   WiFi.mode(WIFI_STA);
+
+  // Den konkreten Grund einer fehlgeschlagenen WLAN-Anmeldung ausgeben.
+  // WiFi.status() meldet sonst nur allgemein, dass keine Verbindung besteht.
+  WiFi.onEvent(
+    [](arduino_event_id_t, arduino_event_info_t info)
+    {
+      Serial.printf("\nWLAN-Verbindung getrennt, Grund=%u\n",
+                    info.wifi_sta_disconnected.reason);
+    },
+    ARDUINO_EVENT_WIFI_STA_DISCONNECTED
+  );
+
   WiFi.begin(WIFI_SSID, WIFI_PASS);
 
   Serial.print(F("WLAN verbinde"));
   unsigned long start = millis();
-  while (WiFi.status() != WL_CONNECTED && millis() - start < 8000)
+  while (WiFi.status() != WL_CONNECTED && millis() - start < 30000)
   {
     delay(250);
     Serial.print('.');

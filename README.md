@@ -156,7 +156,7 @@ funktionieren damit auch vom Handy aus, mit jeder „Serial Bluetooth
 Terminal"-App unter Android. (iPhones können SPP nicht, dort bräuchte es BLE.)
 
 1. Auf der Seite **Bluetooth → ein**
-2. Koppeln als **`Tumbller26`**
+2. Koppeln als **`Tumbler26`**
 3. Mit der Terminal-App verbinden — der Roboter schickt Messwerte zurück
 
 **Es startet bewusst nicht von selbst.** WLAN und Bluetooth teilen sich eine

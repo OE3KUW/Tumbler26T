@@ -39,7 +39,7 @@ const char TUMBLLER_PAGE[] = R"HTML(
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon.svg">
-<title>Tumbller</title>
+<title>Tumbler htl st.pölten EL</title>
 <style>
 :root{--bg:#12100e;--card:#1e1b17;--line:#332e28;--fg:#f0ebe4;--dim:#9a8f82;
   --ok:#7fb069;--warn:#e0a020;--bad:#d1495b;--acc:#c9a227}
@@ -87,8 +87,8 @@ input[type=range]{width:100%;accent-color:var(--acc);margin:0}
 </style></head><body>
 
 <header>
-  <div><h1>Tumbller</h1>
-    <div class="tag">Portierung von OE3KUW/TumbllerVSC auf den ESP32</div></div>
+  <div><h1>Tumbler htl st.pölten EL</h1>
+    <div class="tag">Portierung des ELEGOO Tumbler auf den ESP32</div></div>
   <div id="conn"><span id="dot"></span><span id="connt">verbinde...</span></div>
 </header>
 
@@ -129,7 +129,7 @@ input[type=range]{width:100%;accent-color:var(--acc);margin:0}
     <button id="btOn">ein</button><button id="btOff">aus</button>
   </div>
   <div class="sub" id="btState" style="margin-top:8px">--</div>
-  <div class="sub">Koppeln als <b>Tumbller26</b>, dann mit einer
+  <div class="sub">Koppeln als <b>Tumbler26</b>, dann mit einer
     Terminal-App verbinden &mdash; dieselben Tasten wie hier.
     <b>Solange Bluetooth l&auml;uft, ist die Aktualisierung &uuml;ber Funk
     unzuverl&auml;ssig</b>: beide teilen sich eine Antenne.</div>
@@ -328,8 +328,8 @@ inline void webUiEvent(AsyncWebSocket *server, AsyncWebSocketClient *client,
 // legen laesst: ein Manifest und ein Symbol. Das Symbol ist ein SVG - ein
 // paar hundert Byte statt eines PNG-Satzes in mehreren Groessen.
 const char TUMBLLER_MANIFEST[] = R"JSON({
-  "name": "Tumbller",
-  "short_name": "Tumbller",
+  "name": "Tumbler htl st.pölten EL",
+  "short_name": "Tumbler",
   "description": "Balancierroboter tumlerV2",
   "start_url": "/",
   "display": "standalone",

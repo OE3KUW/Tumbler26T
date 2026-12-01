@@ -1,5 +1,5 @@
 // ===========================================================================
-//  Tumbller auf dem ESP32
+//  Tumbler auf dem ESP32
 //
 //  Portierung von OE3KUW/TumbllerVSC (Arduino Uno, ATmega328) auf die Platine
 //  "tumlerV2" mit ESP32-WROOM-32E. Die Regelung ist unveraendert uebernommen,
@@ -37,6 +37,7 @@ RGB rgb;
 
 unsigned long start_prev_time = 0;
 char key_value = '\0';
+constexpr bool SERIAL_TELEMETRY = false;
 
 // Die Vorlage kennt STOP nur als kurzen Zwischenzustand: eine Sekunde spaeter
 // schaltet setMotionState() von selbst nach STANDBY zurueck, sobald er
@@ -252,7 +253,7 @@ void setup()
 {
   Serial.begin(115200);
   delay(200);
-  Serial.println(F("Tumbller (Portierung von TumbllerVSC) auf ESP32"));
+  Serial.println(F("Tumbler htl st.poelten EL auf ESP32"));
   Serial.println(F("s Stillstand  f vor  b zurueck  l links  i rechts  5 starten"));
 
   rgb.initialize();
@@ -377,16 +378,19 @@ void loop()
   {
     print_time = millis();
     const char *mn[] = {"STANDBY","FORWARD","BACKWARD","TURNLEFT","TURNRIGHT","STOP","START"};
-    Serial.print(F("stoer:")); Serial.print(button_spikes); Serial.print('\t');
-    Serial.print(mn[motion_mode]);
-    Serial.print('\t');
-    Serial.print(balance_us);
-    Serial.print(F("us\t"));
-    Serial.print(kalmanfilter.angle);
-    Serial.print('\t');
-    Serial.print(pwm_left);
-    Serial.print('\t');
-    Serial.println(pwm_right);
+    if (SERIAL_TELEMETRY)
+    {
+      Serial.print(F("stoer:")); Serial.print(button_spikes); Serial.print('\t');
+      Serial.print(mn[motion_mode]);
+      Serial.print('\t');
+      Serial.print(balance_us);
+      Serial.print(F("us\t"));
+      Serial.print(kalmanfilter.angle);
+      Serial.print('\t');
+      Serial.print(pwm_left);
+      Serial.print('\t');
+      Serial.println(pwm_right);
+    }
 
     btPrint(String(mn[motion_mode]) + "  " + String(kalmanfilter.angle, 2) +
             " Grad   pwm " + String(pwm_left, 0) + "/" + String(pwm_right, 0));
