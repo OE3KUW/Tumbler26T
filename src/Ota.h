@@ -22,6 +22,33 @@
 
 #define OTA_HOSTNAME "tumbler-orig"
 
+constexpr unsigned long WIFI_TIMEOUT_MS = 12000;
+
+bool wifiConnect(const char *ssid, const char *password, const char *label)
+{
+  Serial.print(label);
+  WiFi.begin(ssid, password);
+
+  const unsigned long start = millis();
+  while (WiFi.status() != WL_CONNECTED && millis() - start < WIFI_TIMEOUT_MS)
+  {
+    delay(250);
+    Serial.print('.');
+  }
+
+  if (WiFi.status() == WL_CONNECTED)
+  {
+    Serial.print(F("\nWLAN verbunden, IP="));
+    Serial.println(WiFi.localIP());
+    return true;
+  }
+
+  Serial.println(F("\nnicht verbunden"));
+  WiFi.disconnect(false, false);
+  delay(100);
+  return false;
+}
+
 void otaBegin()
 {
   // BLE wird hier nicht gebraucht - nur Bluetooth Classic. Den Speicher des
@@ -41,24 +68,12 @@ void otaBegin()
     ARDUINO_EVENT_WIFI_STA_DISCONNECTED
   );
 
-  WiFi.begin(WIFI_SSID, WIFI_PASS);
-
-  Serial.print(F("WLAN verbinde"));
-  unsigned long start = millis();
-  while (WiFi.status() != WL_CONNECTED && millis() - start < 30000)
+  // Zuerst das bisherige WLAN versuchen. Ist es nicht erreichbar, folgt das
+  // zweite (IoT-)WLAN. Beide Versuche haben ihr eigenes 12-s-Zeitfenster.
+  if (!wifiConnect(WIFI_SSID, WIFI_PASS, "WLAN 1 verbinde") &&
+      !wifiConnect(WIFI_SSID_IoT, WIFI_PASS_IoT, "WLAN 2 verbinde"))
   {
-    delay(250);
-    Serial.print('.');
-  }
-
-  if (WiFi.status() == WL_CONNECTED)
-  {
-    Serial.print(F("\nWLAN verbunden, IP="));
-    Serial.println(WiFi.localIP());
-  }
-  else
-  {
-    Serial.println(F("\nkein WLAN - laeuft trotzdem, nur ohne Funkupdate"));
+    Serial.println(F("kein WLAN - laeuft trotzdem, nur ohne Funkupdate"));
     return;
   }
 
