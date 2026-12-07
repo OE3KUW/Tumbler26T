@@ -3,3 +3,6 @@
 
 # WLAN-Zugangsdaten - bleiben lokal, Vorlage siehe secrets.h.example
 src/secrets.h
+
+# Lokal erzeugte Unterrichtsdokumentation
+/docs/
